@@ -72,7 +72,7 @@ function ShopContent() {
       price: product.price,
       size: getSizeFor(product),
       imageUrl: product.imageUrl,
-      accent: "#D9141E"
+      accent: "#D4193C"
     });
   };
 
@@ -166,7 +166,7 @@ function ShopContent() {
                       className="shop-card__photo"
                     />
                   ) : (
-                    <div className="shop-card__emblem" style={{ borderColor: "#D9141E" }}>
+                    <div className="shop-card__emblem" style={{ borderColor: "#D4193C" }}>
                       <span>#{product.shoeNo}</span>
                     </div>
                   )}

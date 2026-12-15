@@ -7,13 +7,21 @@
 }
 
 :root {
-  --hero-red: #D9141E;
-  --hero-red-bright: #FF3B45;
-  --ink-white: #FFFFFF;
-  --ink-muted: rgba(255, 255, 255, 0.72);
-  --surface-dark: #0B0B0D;
-  --surface-elevated: #141418;
-  --border-subtle: rgba(255, 255, 255, 0.14);
+  --cola-black: #050203;
+  --cola-900: #2B010B;
+  --cola-800: #540012;
+  --cola-700: #8F001A;
+  --cola-600: #D4193C;
+  --cola-400: #FF6B7A;
+  --cola-100: #FFE7EA;
+
+  --hero-red: #D4193C;
+  --hero-red-bright: #FF6B7A;
+  --ink-white: #FFE7EA;
+  --ink-muted: rgba(255, 231, 234, 0.74);
+  --surface-dark: #050203;
+  --surface-elevated: #180309;
+  --border-subtle: rgba(255, 107, 122, 0.22);
   --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -28,7 +36,7 @@ html {
 }
 
 body {
-  background-color: var(--surface-dark);
+  background: linear-gradient(180deg, #2B010B 0%, #050203 35%, #1d0209 70%, #050203 100%);
   overflow-x: clip;
 }
 
@@ -101,31 +109,32 @@ textarea {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
+  will-change: transform;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .btn--primary {
-  background-color: var(--hero-red);
-  color: var(--ink-white);
+  background: linear-gradient(135deg, #D4193C 0%, #8F001A 100%);
+  color: #FFE7EA;
+  border-color: rgba(255, 107, 122, 0.35);
+  box-shadow: 0 10px 24px rgba(143, 0, 26, 0.4);
 }
 
 .btn--primary:hover {
-  background-color: #ef1d28;
+  background: linear-gradient(135deg, #FF6B7A 0%, #D4193C 100%);
+  color: #050203;
+  box-shadow: 0 14px 30px rgba(212, 25, 60, 0.45);
 }
 
 .btn--ghost {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: var(--border-subtle);
-  color: var(--ink-white);
+  background-color: rgba(43, 1, 11, 0.55);
+  border-color: rgba(255, 107, 122, 0.28);
+  color: #FFE7EA;
 }
 
 .btn--ghost:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FF6B7A;
+  background-color: rgba(84, 0, 18, 0.72);
 }
 
 .btn--lg {
@@ -666,7 +675,7 @@ textarea {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  background-color: var(--hero-red);
+  background: radial-gradient(circle at 50% 35%, #D4193C 0%, #8F001A 52%, #2B010B 100%);
   overflow: hidden;
   border-radius: 0 0 28px 28px;
 }
@@ -678,8 +687,9 @@ textarea {
   width: calc(100% - 1.5rem);
   height: calc(100% - 88px);
   display: block;
-  background-color: var(--hero-red);
+  background-color: #8F001A;
   border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(5, 2, 3, 0.65), inset 0 0 0 1px rgba(255, 231, 234, 0.14);
 }
 
 .hero__overlay {
@@ -767,7 +777,8 @@ textarea {
   z-index: 3;
   width: 100%;
   height: 3px;
-  background-color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(90deg, #FF6B7A, #FFE7EA);
+  box-shadow: 0 0 14px rgba(255, 107, 122, 0.85);
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
@@ -776,7 +787,7 @@ textarea {
 /* Section 2: Anatomy */
 .anatomy {
   position: relative;
-  background: linear-gradient(180deg, var(--hero-red) 0%, #5e080d 12%, var(--surface-dark) 30%);
+  background: linear-gradient(180deg, #8F001A 0%, #540012 10%, #2B010B 24%, #050203 48%);
   padding: clamp(5.5rem, 10vw, 9rem) 0;
   border-radius: 28px;
 }
@@ -789,10 +800,17 @@ textarea {
 
 .anatomy-card {
   padding: 1.85rem;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 107, 122, 0.2);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
+  background: linear-gradient(160deg, rgba(43, 1, 11, 0.72), rgba(5, 2, 3, 0.92));
   backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.anatomy-card:hover {
+  border-color: rgba(255, 107, 122, 0.5);
+  box-shadow: 0 18px 42px rgba(84, 0, 18, 0.42);
+  transform: translateY(-2px);
 }
 
 .anatomy-card__top {
@@ -833,7 +851,9 @@ textarea {
   padding: clamp(4rem, 8vw, 7rem) 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
-  background: #0e0e12;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(212, 25, 60, 0.28), transparent 58%),
+    linear-gradient(180deg, #050203 0%, #2B010B 36%, #540012 72%, #2B010B 100%);
   overflow: hidden;
   border-radius: 28px;
 }
@@ -851,7 +871,7 @@ textarea {
   font-size: clamp(3.5rem, 8vw, 7rem);
   line-height: 1;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 107, 122, 0.16);
   will-change: transform;
 }
 
@@ -862,10 +882,13 @@ textarea {
 }
 
 .telemetry__stat {
-  border-left: 2px solid var(--hero-red);
+  border-left: 2px solid #D4193C;
   padding: 1rem 1.25rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.025);
+  background: linear-gradient(145deg, rgba(43, 1, 11, 0.65), rgba(5, 2, 3, 0.9));
+  border-top: 1px solid rgba(255, 107, 122, 0.15);
+  border-right: 1px solid rgba(255, 107, 122, 0.12);
+  border-bottom: 1px solid rgba(255, 107, 122, 0.12);
 }
 
 .telemetry__value {
@@ -885,7 +908,9 @@ textarea {
 /* Section 4: Configurator */
 .configurator {
   padding: clamp(5rem, 9vw, 8.5rem) 0;
-  background: var(--surface-dark);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212, 25, 60, 0.2), transparent 50%),
+    linear-gradient(180deg, #540012 0%, #2B010B 28%, #120206 68%, #050203 100%);
   border-radius: 28px;
 }
 
@@ -1030,7 +1055,9 @@ textarea {
 /* Section 5: Horizontal Services Track */
 .h-services {
   min-height: 100vh;
-  background: #101014;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(212, 25, 60, 0.28), transparent 48%),
+    linear-gradient(180deg, #2B010B 0%, #540012 24%, #2B010B 58%, #050203 100%);
   border-top: 1px solid var(--border-subtle);
   padding: 6rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
   display: flex;
@@ -1062,8 +1089,9 @@ textarea {
   width: min(82vw, 420px);
   padding: 2.25rem;
   border-radius: 20px;
-  border: 1px solid var(--border-subtle);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 107, 122, 0.22);
+  background: linear-gradient(160deg, rgba(43, 1, 11, 0.85), rgba(5, 2, 3, 0.96));
+  box-shadow: 0 20px 44px rgba(5, 2, 3, 0.55);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1127,12 +1155,15 @@ textarea {
   min-height: 100vh;
   padding-top: 5.75rem;
   padding-bottom: 5rem;
+  background: linear-gradient(180deg, #8F001A 0%, #540012 12%, #2B010B 28%, #0e0205 56%, #050203 100%);
 }
 
 .subpage-hero {
   padding: clamp(3rem, 6vw, 5.5rem) 0 2.5rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: radial-gradient(circle at 80% 0%, rgba(217, 20, 30, 0.25), transparent 55%);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255, 107, 122, 0.26), transparent 45%),
+    linear-gradient(135deg, rgba(212, 25, 60, 0.36) 0%, rgba(143, 0, 26, 0.44) 36%, rgba(43, 1, 11, 0.72) 72%, rgba(5, 2, 3, 0.9) 100%);
   border-radius: 28px;
   margin: 0 0.75rem;
 }
@@ -1163,9 +1194,9 @@ textarea {
 }
 
 .filter-pill--active {
-  background: var(--ink-white);
-  color: #0b0b0d;
-  border-color: var(--ink-white);
+  background: #FFE7EA;
+  color: #2B010B;
+  border-color: #FFE7EA;
 }
 
 .sort-select {
@@ -1192,11 +1223,18 @@ textarea {
 
 .shop-card {
   border-radius: 18px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-elevated);
+  border: 1px solid rgba(255, 107, 122, 0.2);
+  background: linear-gradient(170deg, rgba(43, 1, 11, 0.72), #050203 85%);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.shop-card:hover {
+  border-color: rgba(255, 107, 122, 0.52);
+  box-shadow: 0 18px 38px rgba(84, 0, 18, 0.38);
+  transform: translateY(-2px);
 }
 
 .shop-card__visual {
@@ -1303,9 +1341,9 @@ textarea {
 }
 
 .mini-size--active {
-  background: var(--ink-white);
-  color: #0b0b0d;
-  border-color: var(--ink-white);
+  background: #FFE7EA;
+  color: #2B010B;
+  border-color: #FFE7EA;
 }
 
 /* Services Booking */
@@ -1343,8 +1381,8 @@ textarea {
 }
 
 .service-select-card--active {
-  border-color: var(--hero-red-bright);
-  background: rgba(217, 20, 30, 0.08);
+  border-color: #FF6B7A;
+  background: linear-gradient(145deg, rgba(143, 0, 26, 0.28), rgba(43, 1, 11, 0.72));
 }
 
 .service-select-card__head {
@@ -1456,7 +1494,8 @@ textarea {
 .tech-bar__fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--hero-red), #ff5962);
+  background: linear-gradient(90deg, #8F001A, #D4193C, #FF6B7A);
+  box-shadow: 0 0 14px rgba(255, 107, 122, 0.4);
 }
 
 .tech-cta {
@@ -1673,7 +1712,9 @@ textarea {
 
 /* Footer */
 .footer {
-  background: #070709;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(143, 0, 26, 0.32), transparent 50%),
+    linear-gradient(180deg, #050203 0%, #2B010B 45%, #540012 100%);
   border-top: 1px solid var(--border-subtle);
   padding: clamp(4rem, 8vw, 6rem) 0 2.5rem;
   border-radius: 28px 28px 0 0;
@@ -1734,7 +1775,7 @@ textarea {
 .footer__confirmed {
   margin-top: 1.25rem;
   font-size: 0.92rem;
-  color: #5eead4;
+  color: #FF6B7A;
 }
 
 .footer__cols {
@@ -1896,7 +1937,7 @@ textarea {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #5eead4;
+  color: #FF6B7A;
 }
 
 .hub-card__address {
@@ -1973,8 +2014,8 @@ textarea {
 }
 
 .shop-card__wish--active {
-  color: #ff4d56;
-  border-color: rgba(255, 77, 86, 0.5);
+  color: #FF6B7A;
+  border-color: rgba(255, 107, 122, 0.6);
 }
 
 .shop-card__badge--sale {
@@ -1994,7 +2035,8 @@ textarea {
 }
 
 .filter-pill--sale {
-  border-color: rgba(255, 77, 86, 0.5);
+  border-color: rgba(255, 107, 122, 0.55);
+  color: #FF6B7A;
 }
 
 .shop-empty {
@@ -2071,21 +2113,21 @@ textarea {
   z-index: 45;
   padding: 0.75rem clamp(1rem, 3vw, 2rem);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(43, 1, 11, 0.42);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 231, 234, 0.2);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 8px 32px rgba(0, 0, 0, 0.08);
+    inset 0 1px 0 rgba(255, 231, 234, 0.28),
+    inset 0 -1px 0 rgba(255, 107, 122, 0.12),
+    0 10px 32px rgba(5, 2, 3, 0.35);
 }
 
 .nav--scrolled {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(43, 1, 11, 0.72);
   backdrop-filter: blur(26px) saturate(160%);
   -webkit-backdrop-filter: blur(26px) saturate(160%);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 107, 122, 0.32);
 }
 
 .nav__inner {
@@ -2212,10 +2254,10 @@ textarea {
   margin-top: 0.85rem;
   padding: 1rem;
   border-radius: 18px;
-  background: rgba(16, 16, 20, 0.88);
+  background: rgba(20, 2, 8, 0.94);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 107, 122, 0.26);
 }
 
 .nav__search-form {
@@ -2300,8 +2342,8 @@ textarea {
   margin-bottom: 1rem;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  background: rgba(94, 234, 212, 0.12);
-  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: rgba(212, 25, 60, 0.14);
+  border: 1px solid rgba(255, 107, 122, 0.42);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2310,7 +2352,7 @@ textarea {
 }
 
 .admin-toast a {
-  color: #5eead4;
+  color: #FF6B7A;
   font-weight: 700;
 }
 
@@ -2425,7 +2467,7 @@ textarea {
 }
 
 .shop-card__visual--photo {
-  background: #0e0e12;
+  background: #050203;
 }
 
 .shop-card__photo {

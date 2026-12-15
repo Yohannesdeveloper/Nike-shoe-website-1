@@ -87,12 +87,12 @@ export default function Navbar() {
         <Link href="/" className="nav__brand">
           <img
             src="/logo.png"
-            alt="Air Velocity Logo"
+            alt="NikeX Logo"
             className="gnav__logo-img"
             width={36}
             height={36}
           />
-          <span className="nav__brand-text">VELOCITY // 01</span>
+          <span className="nav__brand-text">NikeX</span>
         </Link>
 
         <nav className="nav__links" aria-label="Primary navigation">
@@ -206,7 +206,7 @@ export default function Navbar() {
                     ) : (
                       <div
                         className="drawer__swatch"
-                        style={{ backgroundColor: "#D9141E" }}
+                        style={{ backgroundColor: "#D4193C" }}
                       />
                     )}
                     <div className="nav__search-info">
@@ -227,7 +227,7 @@ export default function Navbar() {
                             price: product.price,
                             size: product.sizes[0] || "US 9.5",
                             imageUrl: product.imageUrl,
-                            accent: "#D9141E"
+                            accent: "#D4193C"
                           })
                         }
                       >

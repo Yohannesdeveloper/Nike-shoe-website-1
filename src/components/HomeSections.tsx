@@ -171,7 +171,7 @@ export default function HomeSections() {
                         className="shop-card__photo"
                       />
                     ) : (
-                      <div className="shop-card__emblem" style={{ borderColor: "#D9141E" }}>
+                      <div className="shop-card__emblem" style={{ borderColor: "#D4193C" }}>
                         <span>#{product.shoeNo}</span>
                       </div>
                     )}
@@ -197,7 +197,7 @@ export default function HomeSections() {
                           price: product.price,
                           size: product.sizes[0] || "US 9.5",
                           imageUrl: product.imageUrl,
-                          accent: "#D9141E"
+                          accent: "#D4193C"
                         })
                       }
                     >

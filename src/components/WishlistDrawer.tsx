@@ -66,7 +66,7 @@ export default function WishlistDrawer() {
                   ) : (
                     <div
                       className="drawer__swatch"
-                      style={{ backgroundColor: "#D9141E" }}
+                      style={{ backgroundColor: "#D4193C" }}
                       aria-hidden="true"
                     />
                   )}
@@ -87,7 +87,7 @@ export default function WishlistDrawer() {
                             price: product.price,
                             size: product.sizes[0] || "US 9.5",
                             imageUrl: product.imageUrl,
-                            accent: "#D9141E"
+                            accent: "#D4193C"
                           })
                         }
                       >

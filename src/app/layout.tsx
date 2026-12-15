@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import Footer from "@/components/Footer";
+import MagneticButtons from "@/components/MagneticButtons";
 
 export const metadata: Metadata = {
   title: "Air Velocity 01 — Exploded View & Flagship Store",
@@ -32,6 +33,7 @@ export default function RootLayout({
       </head>
       <body>
         <CartProvider>
+          <MagneticButtons />
           <Navbar />
           {children}
           <Footer />
