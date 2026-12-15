@@ -59,7 +59,11 @@ export default function ShoeHero() {
         const canvasRatio = canvasW / canvasH;
         const imgRatio = sourceW / sourceH;
 
-        if (canvasRatio > imgRatio) {
+        if (canvasRatio < 1.1) {
+          // Portrait/mobile: fit to width so the entire shoe stays in frame
+          drawW = canvasW;
+          drawH = canvasW / imgRatio;
+        } else if (canvasRatio > imgRatio) {
           drawW = canvasW;
           drawH = canvasW / imgRatio;
         } else {
@@ -68,7 +72,10 @@ export default function ShoeHero() {
         }
 
         drawX = (canvasW - drawW) * 0.5;
-        drawY = (canvasH - drawH) * 0.5;
+        drawY =
+          canvasRatio < 1.1
+            ? (canvasH - drawH) * 0.54
+            : (canvasH - drawH) * 0.5;
       };
 
       const findNearestBitmap = (index: number): ImageBitmap | null => {
@@ -89,19 +96,60 @@ export default function ShoeHero() {
         const bitmap = findNearestBitmap(clamped);
         if (!bitmap) return;
 
+        const isLetterboxed = drawH < canvas.height - 2;
+
+        if (isLetterboxed) {
+          const bgGrad = ctx.createRadialGradient(
+            canvas.width * 0.5,
+            canvas.height * 0.45,
+            canvas.width * 0.08,
+            canvas.width * 0.5,
+            canvas.height * 0.5,
+            canvas.height * 0.75
+          );
+          bgGrad.addColorStop(0, "#D4193C");
+          bgGrad.addColorStop(0.55, "#8F001A");
+          bgGrad.addColorStop(1, "#2B010B");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
         ctx.drawImage(bitmap, drawX, drawY, drawW, drawH);
+
+        if (isLetterboxed) {
+          const feather = Math.max(24, drawH * 0.16);
+          const topFade = ctx.createLinearGradient(0, drawY, 0, drawY + feather);
+          topFade.addColorStop(0, "rgba(143, 0, 26, 0.92)");
+          topFade.addColorStop(1, "rgba(143, 0, 26, 0)");
+          ctx.fillStyle = topFade;
+          ctx.fillRect(0, drawY, canvas.width, feather);
+
+          const bottomFade = ctx.createLinearGradient(
+            0,
+            drawY + drawH - feather,
+            0,
+            drawY + drawH
+          );
+          bottomFade.addColorStop(0, "rgba(43, 1, 11, 0)");
+          bottomFade.addColorStop(1, "rgba(92, 0, 18, 0.94)");
+          ctx.fillStyle = bottomFade;
+          ctx.fillRect(0, drawY + drawH - feather, canvas.width, feather);
+        }
+
         lastRenderedFrame = clamped;
       };
 
       const resizeCanvas = () => {
-        // Cap DPR at 1.5 for crisp 1080p Retina rendering without 4K over-shading
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        // Use up to 2x DPR for crisp Retina mobile & desktop rendering
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
         const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
 
         if (canvas.width !== width || canvas.height !== height) {
           canvas.width = width;
           canvas.height = height;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
           computeCoverRect();
           lastRenderedFrame = -1;
           drawFrame(Math.round(currentProgress * (FRAME_COUNT - 1)));
